@@ -1,0 +1,19 @@
+# UnlimitedBD System Control MCP
+
+> Provide a deliberately read-only local system diagnostics MCP server with bounded CPU, memory and explicitly selected volume capacity reporting.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [Server](server.py)
+- [Core](core.py)
+- [Core tests](test_core.py)
+- [Protocol tests](test_protocol.py)
+- [License](LICENSE)
+
+Inputs: Operator chooses a trusted local directory with --volume at startup. No tool accepts paths, commands, credentials or host destinations.
+
+Outputs: OS family, logical CPU count, available load average when supported, physical memory where supported, and capacity/free bytes for the selected volume.
+
+Limits: Read-only v0.1 scope; no remote desktop, command execution, process listing, process termination, reboot, privileged actions or device configuration. Windows physical-memory readings are via GlobalMemoryStatusEx; Linux uses fixed procfs. No host names, serial numbers, paths or user identities returned. Stdio only.

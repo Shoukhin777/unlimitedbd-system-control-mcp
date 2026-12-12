@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-system-control-mcp",
+  "title": "UnlimitedBD System Control MCP",
+  "summary": "Provide a deliberately read-only local system diagnostics MCP server with bounded CPU, memory and explicitly selected volume capacity reporting.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+; MCP Python SDK 2.3.0",
+  "dependencies": [
+    "mcp==2.3.0"
+  ],
+  "interface": {
+    "kind": "mcp-stdio",
+    "example": "python server.py --volume .",
+    "inputs": "Operator chooses a trusted local directory with --volume at startup. No tool accepts paths, commands, credentials or host destinations.",
+    "outputs": "OS family, logical CPU count, available load average when supported, physical memory where supported, and capacity/free bytes for the selected volume.",
+    "limitations": "Read-only v0.1 scope; no remote desktop, command execution, process listing, process termination, reboot, privileged actions or device configuration. Windows physical-memory readings are via GlobalMemoryStatusEx; Linux uses fixed procfs. No host names, serial numbers, paths or user identities returned. Stdio only.",
+    "tools": [
+      {
+        "name": "read_cpu_status",
+        "example_arguments": {}
+      },
+      {
+        "name": "read_memory_status",
+        "example_arguments": {}
+      },
+      {
+        "name": "read_volume_capacity",
+        "example_arguments": {}
+      }
+    ]
+  },
+  "source_files": [
+    "core.py",
+    "server.py"
+  ],
+  "test_files": [
+    "test_core.py",
+    "test_protocol.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "mcp",
+    "system-monitoring",
+    "linux",
+    "windows",
+    "nas",
+    "diagnostics",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source"
+  ],
+  "hashtags": [
+    "#Mcp",
+    "#SystemMonitoring",
+    "#Linux",
+    "#Windows",
+    "#Nas",
+    "#Diagnostics",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource"
+  ],
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "discovery_text": "Provide a deliberately read-only local system diagnostics MCP server with bounded CPU, memory and explicitly selected volume capacity reporting. Inputs: Operator chooses a trusted local directory with --volume at startup. No tool accepts paths, commands, credentials or host destinations. Outputs: OS family, logical CPU count, available load average when supported, physical memory where supported, and capacity/free bytes for the selected volume. Limits: Read-only v0.1 scope; no remote desktop, command execution, process listing, process termination, reboot, privileged actions or device configuration. Windows physical-memory readings are via GlobalMemoryStatusEx; Linux uses fixed procfs. No host names, serial numbers, paths or user identities returned. Stdio only.",
+  "bundled_original_sources": [],
+  "metadata_format": "Custom discovery metadata; not execution authorization."
+}
